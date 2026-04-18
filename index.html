@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MoneyMaster Pro - Professional Byudjet Boshqaruvi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Landing Page -->
+<section id="landingPage" class="landing-page active">
+
+    <!-- Animated BG -->
+    <div class="lp-bg">
+        <div class="lp-orb lp-orb-1"></div>
+        <div class="lp-orb lp-orb-2"></div>
+        <div class="lp-orb lp-orb-3"></div>
+        <div class="lp-grid"></div>
+        <div class="lp-particles" id="lpParticles"></div>
+        <!-- Floating finance symbols -->
+        <div class="lp-symbols" id="lpSymbols"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="lp-nav">
+        <div class="lp-nav-logo">
+            <i class="fas fa-chart-line"></i>
+            <span>MoneyMaster<b>Pro</b></span>
+        </div>
+        <div class="lp-nav-actions">
+            <button class="lp-nav-login" onclick="showLogin()">Kirish</button>
+            <button class="lp-nav-register" onclick="showLogin(); setTimeout(()=>showRegisterForm(),100)">Ro'yxat</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="lp-hero">
+        <div class="lp-hero-badge">
+            <span class="lp-badge-dot"></span>
+            <span>Professional moliyaviy tizim</span>
+        </div>
+
+        <h1 class="lp-hero-title">
+            Moliyangizni<br>
+            <span class="lp-gradient-text">aqlli boshqaring</span>
+        </h1>
+
+        <p class="lp-hero-desc">
+            Daromad, xarajat, byudjet va statistikani bir joyda kuzating.<br>
+            Trading ko'rinishidagi grafiklar va real vaqt tahlili.
+        </p>
+
+        <!-- Live stats ticker -->
+        <div class="lp-live-stats">
+            <div class="lp-live-item">
+                <i class="fas fa-arrow-trend-up"></i>
+                <span id="lpLiveIncome">0 so'm</span>
+                <small>Daromad</small>
+            </div>
+            <div class="lp-live-sep"></div>
+            <div class="lp-live-item">
+                <i class="fas fa-arrow-trend-down"></i>
+                <span id="lpLiveExpense">0 so'm</span>
+                <small>Xarajat</small>
+            </div>
+            <div class="lp-live-sep"></div>
+            <div class="lp-live-item">
+                <i class="fas fa-users"></i>
+                <span id="lpLiveUsers">0</span>
+                <small>Foydalanuvchi</small>
+            </div>
+        </div>
+
+        <div class="lp-hero-btns">
+            <button class="lp-btn-primary" onclick="showLogin(); setTimeout(()=>showRegisterForm(),100)">
+                <span>Bepul boshlash</span>
+                <i class="fas fa-rocket"></i>
+            </button>
+            <button class="lp-btn-ghost" onclick="showLogin()">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Kirish</span>
+            </button>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="lp-trust">
+            <div class="lp-trust-item"><i class="fas fa-shield-alt"></i> Xavfsiz</div>
+            <div class="lp-trust-item"><i class="fas fa-bolt"></i> Tez</div>
+            <div class="lp-trust-item"><i class="fas fa-infinity"></i> Cheksiz</div>
+            <div class="lp-trust-item"><i class="fas fa-lock"></i> Shifrlangan</div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="lp-features">
+        <div class="lp-feature-card" style="--i:0">
+            <div class="lp-fc-icon"><i class="fas fa-wallet"></i></div>
+            <h3>Smart Byudjet</h3>
+            <p>Oylik limitlar, ogohlantirishlar va avtomatik tahlil</p>
+            <div class="lp-fc-glow"></div>
+        </div>
+        <div class="lp-feature-card" style="--i:1">
+            <div class="lp-fc-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Trading Grafik</h3>
+            <p>Daromad va xarajat uchun professional area chartlar</p>
+            <div class="lp-fc-glow"></div>
+        </div>
+        <div class="lp-feature-card" style="--i:2">
+            <div class="lp-fc-icon"><i class="fas fa-tags"></i></div>
+            <h3>Kategoriyalar</h3>
+            <p>Xarajatlarni toifalarga ajrating, emoji bilan</p>
+            <div class="lp-fc-glow"></div>
+        </div>
+        <div class="lp-feature-card" style="--i:3">
+            <div class="lp-fc-icon"><i class="fas fa-file-csv"></i></div>
+            <h3>CSV Eksport</h3>
+            <p>Barcha ma'lumotlarni Excel uchun yuklab oling</p>
+            <div class="lp-fc-glow"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="lp-footer">
+        <span>© 2025 MoneyMaster Pro</span>
+        <span>•</span>
+        <span>Barcha huquqlar himoyalangan</span>
+    </div>
+
+</section>
+
+<!-- Login Page -->
+<section id="loginPage" class="auth-page">
+
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+    <div class="auth-bg">
+        <!-- Gradient orbs -->
+        <div class="ab-orb ab-orb-1"></div>
+        <div class="ab-orb ab-orb-2"></div>
+        <div class="ab-orb ab-orb-3"></div>
+        <!-- Grid -->
+        <div class="ab-grid"></div>
+        <!-- Floating finance icons -->
+        <div class="ab-icons" id="abIcons"></div>
+        <!-- Coin rain -->
+        <div class="ab-coins" id="abCoins"></div>
+        <!-- Ticker tape -->
+        <div class="ab-ticker">
+            <div class="ab-ticker-inner">
+                <span>💰 MoneyMaster Pro</span><span class="ab-tick-sep">•</span>
+                <span>📈 Daromad +24.5%</span><span class="ab-tick-sep">•</span>
+                <span>💵 USD/UZS 12,650</span><span class="ab-tick-sep">•</span>
+                <span>📊 Byudjet nazorati</span><span class="ab-tick-sep">•</span>
+                <span>🏦 Xavfsiz saqlash</span><span class="ab-tick-sep">•</span>
+                <span>💳 Smart tranzaksiyalar</span><span class="ab-tick-sep">•</span>
+                <span>📉 Xarajat -8.2%</span><span class="ab-tick-sep">•</span>
+                <span>🎯 Maqsadga yeting</span><span class="ab-tick-sep">•</span>
+                <span>💰 MoneyMaster Pro</span><span class="ab-tick-sep">•</span>
+                <span>📈 Daromad +24.5%</span><span class="ab-tick-sep">•</span>
+                <span>💵 USD/UZS 12,650</span><span class="ab-tick-sep">•</span>
+                <span>📊 Byudjet nazorati</span><span class="ab-tick-sep">•</span>
+                <span>🏦 Xavfsiz saqlash</span><span class="ab-tick-sep">•</span>
+                <span>💳 Smart tranzaksiyalar</span><span class="ab-tick-sep">•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="auth-wrap">
+
+        <!-- Back -->
+        <button class="auth-back-btn" onclick="showLanding()">
+            <i class="fas fa-arrow-left"></i>
+            <span>Orqaga</span>
+        </button>
+
+        <!-- Brand -->
+        <div class="auth-brand">
+            <div class="auth-brand-icon">
+                <i class="fas fa-chart-line"></i>
+                <div class="auth-brand-ring"></div>
+            </div>
+            <div class="auth-brand-text">
+                <h1>MoneyMaster<span>Pro</span></h1>
+                <p>Professional moliyaviy boshqaruv</p>
+            </div>
+        </div>
+
+        <!-- Forms -->
+        <div class="auth-forms" id="authFormsWrapper">
+
+            <!-- ── LOGIN ── -->
+            <div class="auth-panel active" id="loginFormSlide">
+                <div class="auth-card">
+                    <div class="auth-card-glow"></div>
+
+                    <div class="auth-card-head">
+                        <div class="auth-head-icon login-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <h2>Xush kelibsiz!</h2>
+                        <p>Akkauntingizga kiring</p>
+                    </div>
+
+                    <form id="loginForm" class="auth-fields">
+                        <div class="af-group">
+                            <label class="af-label">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <div class="af-input-wrap">
+                                <input type="email" id="loginEmail"
+                                    placeholder="alisher@gmail.com"
+                                    required autocomplete="email"
+                                    oninput="liveEmailCheck(this)">
+                                <div class="af-valid-icon" id="loginEmailValid"></div>
+                                <div class="af-line"></div>
+                            </div>
+                            <span class="af-error" id="loginEmailError"></span>
+                        </div>
+
+                        <div class="af-group">
+                            <div class="af-label-row">
+                                <label class="af-label">
+                                    <i class="fas fa-lock"></i> Parol
+                                </label>
+                                <button type="button" class="af-forgot" onclick="showForgotModal()">
+                                    Parolni unutdim?
+                                </button>
+                            </div>
+                            <div class="af-input-wrap">
+                                <input type="password" id="loginPassword"
+                                    placeholder="••••••••"
+                                    required autocomplete="current-password">
+                                <button type="button" class="af-eye" onclick="togglePassword('loginPassword',this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <div class="af-line"></div>
+                            </div>
+                            <span class="af-error" id="loginPasswordError"></span>
+                        </div>
+
+                        <button type="submit" class="auth-submit">
+                            <div class="auth-submit-bg"></div>
+                            <span>Kirish</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-card-footer">
+                        <span>Akkaunt yo'qmi?</span>
+                        <button class="auth-switch-link" onclick="showRegisterForm()">
+                            Ro'yxatdan o'ting
+                            <i class="fas fa-user-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── REGISTER ── -->
+            <div class="auth-panel" id="registerFormSlide">
+                <div class="auth-card auth-card-register">
+                    <div class="auth-card-glow register-glow"></div>
+
+                    <div class="auth-card-head">
+                        <div class="auth-head-icon register-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h2>Akkaunt yarating</h2>
+                        <p>Bir daqiqada boshlang ✨</p>
+                    </div>
+
+                    <form id="registerForm" class="auth-fields">
+
+                        <!-- Avatar upload -->
+                        <div class="af-avatar-wrap">
+                            <label for="registerProfileImage" class="af-avatar-label">
+                                <div class="af-avatar" id="profileUploadPreview">
+                                    <div class="af-avatar-inner">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Rasm</span>
+                                    </div>
+                                    <div class="af-avatar-ring"></div>
+                                </div>
+                                <div class="af-avatar-info">
+                                    <strong>Profil rasmi</strong>
+                                    <span>Ixtiyoriy • JPG, PNG</span>
+                                </div>
+                            </label>
+                            <input type="file" id="registerProfileImage" accept="image/*"
+                                style="display:none" onchange="previewProfileImage(this)">
+                        </div>
+
+                        <!-- Name + Phone -->
+                        <div class="af-row">
+                            <div class="af-group">
+                                <label class="af-label"><i class="fas fa-user"></i> Ism</label>
+                                <div class="af-input-wrap">
+                                    <input type="text" id="registerName"
+                                        placeholder="Alisher Karimov"
+                                        required autocomplete="name">
+                                    <div class="af-line"></div>
+                                </div>
+                                <span class="af-error" id="registerNameError"></span>
+                            </div>
+                            <div class="af-group">
+                                <label class="af-label"><i class="fas fa-phone"></i> Telefon</label>
+                                <div class="af-input-wrap">
+                                    <input type="tel" id="registerPhone"
+                                        placeholder="+998 90 123 45 67"
+                                        required autocomplete="tel">
+                                    <div class="af-line"></div>
+                                </div>
+                                <span class="af-error" id="registerPhoneError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="af-group">
+                            <label class="af-label"><i class="fas fa-envelope"></i> Email</label>
+                            <div class="af-input-wrap">
+                                <input type="email" id="registerEmail"
+                                    placeholder="alisher@gmail.com"
+                                    required autocomplete="email">
+                                <div class="af-line"></div>
+                            </div>
+                            <span class="af-error" id="registerEmailError"></span>
+                        </div>
+
+                        <!-- Password + Confirm -->
+                        <div class="af-row">
+                            <div class="af-group">
+                                <label class="af-label"><i class="fas fa-lock"></i> Parol</label>
+                                <div class="af-input-wrap">
+                                    <input type="password" id="registerPassword"
+                                        placeholder="••••••"
+                                        required autocomplete="new-password"
+                                        oninput="checkPasswordStrength(this.value)">
+                                    <button type="button" class="af-eye" onclick="togglePassword('registerPassword',this)">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <div class="af-line"></div>
+                                </div>
+                                <span class="af-error" id="registerPasswordError"></span>
+                            </div>
+                            <div class="af-group">
+                                <label class="af-label"><i class="fas fa-shield-alt"></i> Tasdiqlash</label>
+                                <div class="af-input-wrap">
+                                    <input type="password" id="registerConfirmPassword"
+                                        placeholder="••••••"
+                                        required autocomplete="new-password">
+                                    <button type="button" class="af-eye" onclick="togglePassword('registerConfirmPassword',this)">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <div class="af-line"></div>
+                                </div>
+                                <span class="af-error" id="registerConfirmPasswordError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Password strength -->
+                        <div class="af-strength" id="passwordStrength">
+                            <div class="af-strength-bars">
+                                <div class="af-bar" id="sbar1"></div>
+                                <div class="af-bar" id="sbar2"></div>
+                                <div class="af-bar" id="sbar3"></div>
+                                <div class="af-bar" id="sbar4"></div>
+                            </div>
+                            <span class="af-strength-label" id="strengthLabel">Parol kuchi</span>
+                        </div>
+
+                        <!-- Terms -->
+                        <label class="af-terms">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span class="af-checkbox"></span>
+                            <span>Foydalanish shartlariga roziman</span>
+                        </label>
+
+                        <button type="submit" class="auth-submit auth-submit-register">
+                            <div class="auth-submit-bg"></div>
+                            <span>Akkaunt yaratish</span>
+                            <i class="fas fa-rocket"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-card-footer">
+                        <span>Akkaunt bormi?</span>
+                        <button class="auth-switch-link" onclick="showLoginForm()">
+                            Kirish
+                            <i class="fas fa-sign-in-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Registration Success -->
+<section id="registerSuccessPage" class="register-success-page">
+    <!-- Animated background -->
+    <div class="success-bg-effects">
+        <div class="success-orb success-orb-1"></div>
+        <div class="success-orb success-orb-2"></div>
+        <div class="success-orb success-orb-3"></div>
+        <div class="success-particles" id="successParticles"></div>
+    </div>
+    
+    <div class="register-success-content">
+        <!-- Animated checkmark -->
+        <div class="success-icon-wrapper">
+            <div class="success-icon-ring"></div>
+            <div class="success-icon-ring success-icon-ring-2"></div>
+            <svg class="success-checkmark" viewBox="0 0 52 52">
+                <circle class="success-checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="success-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        
+        <!-- Success message with animation -->
+        <h2 id="successUserName" class="success-title">Salom!</h2>
+        <div class="success-badge">
+            <i class="fas fa-sparkles"></i>
+            <span>Muvaffaqiyatli</span>
+            <i class="fas fa-sparkles"></i>
+        </div>
+        <p class="success-message">Siz ro'yxatdan o'tdingiz</p>
+        <p class="success-sub">Tizimga kirilmoqda...</p>
+        
+        <!-- Animated progress bar -->
+        <div class="success-progress-wrap">
+            <div class="success-progress-bar">
+                <div class="success-progress-fill"></div>
+                <div class="success-progress-glow"></div>
+            </div>
+            <div class="success-progress-dots">
+                <span class="success-dot"></span>
+                <span class="success-dot"></span>
+                <span class="success-dot"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Theme Picker Overlay (right side panel) -->
+<div id="themePickerOverlay" class="theme-picker-overlay" onclick="closeThemePicker(event)">
+    <div class="theme-picker-panel">
+        <div class="theme-picker-header">
+            <div class="theme-picker-title">
+                <i class="fas fa-palette"></i>
+                <h3>Rang Tanlash</h3>
+            </div>
+            <button class="theme-picker-close" onclick="closeThemePicker()"><i class="fas fa-times"></i></button>
+        </div>
+        <p class="theme-picker-desc">O'zingizga yoqadigan rangni tanlang</p>
+        <div class="theme-picker-grid" id="themePickerGrid"></div>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<section id="dashboard" class="dashboard">
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-avatar"><img id="welcomeProfileImg" src="" alt="Profile"></div>
+            <h1 id="welcomeMessage" class="welcome-title"></h1>
+            <p class="welcome-subtitle">MoneyMaster Pro tizimiga xush kelibsiz!</p>
+            <div class="welcome-loader"><div class="loader-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-chart-line"></i>
+            <h2>MoneyMaster</h2>
+        </div>
+        <div class="sidebar-profile">
+            <div class="profile-image">
+                <img src="https://ui-avatars.com/api/?name=User&background=0F969C&color=fff&size=80&bold=true" alt="Profile" id="sidebarProfileImg">
+            </div>
+            <div class="profile-info">
+                <h3 id="sidebarUserName">Foydalanuvchi</h3>
+                <p>Premium Akkaunt</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="overview">
+                <i class="fas fa-home"></i><span>Asosiy</span>
+            </a>
+            <a href="#" class="nav-item" data-page="transactions">
+                <i class="fas fa-exchange-alt"></i><span>Tranzaksiyalar</span>
+            </a>
+            <a href="#" class="nav-item" data-page="budget">
+                <i class="fas fa-bullseye"></i><span>Byudjet</span>
+            </a>
+            <a href="#" class="nav-item" data-page="statistics">
+                <i class="fas fa-chart-bar"></i><span>Statistika</span>
+            </a>
+            <a href="#" class="nav-item" data-page="categories">
+                <i class="fas fa-tags"></i><span>Kategoriyalar</span>
+            </a>
+            <a href="#" class="nav-item" data-page="users">
+                <i class="fas fa-users"></i><span>Foydalanuvchilar</span>
+            </a>
+            <a href="#" class="nav-item" data-page="profile">
+                <i class="fas fa-user-circle"></i><span>Profil</span>
+            </a>
+            <a href="#" class="nav-item" id="themeNavBtn" onclick="openThemePicker(event)">
+                <i class="fas fa-palette"></i><span>Rang Tanlash</span>
+                <div class="theme-dot-preview" id="themeNavDot"></div>
+            </a>
+            <a href="#" class="nav-item nav-logout" data-page="logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i><span>Chiqish</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 id="pageTitle">Asosiy Panel</h1>
+                <p id="pageSubtitle" class="page-subtitle">Moliyaviy holatni kuzating</p>
+            </div>
+            <div class="user-info">
+                <span id="currentDate"></span>
+                <button class="header-export-btn" onclick="exportCSV()" title="CSV eksport">
+                    <i class="fas fa-download"></i>
+                </button>
+                <div class="user-profile" onclick="navigateTo('profile')">
+                    <span id="userName" class="user-name"></span>
+                    <div class="user-avatar-img">
+                        <img id="headerProfileImg" src="" alt="Profile">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Page -->
+        <div id="overviewPage" class="page-content active">
+            <div class="stats-grid">
+                <div class="stat-card income-card">
+                    <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                    <div class="stat-info">
+                        <h3>Jami Daromad</h3>
+                        <p class="stat-value" id="totalIncome">0 so'm</p>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up trend-icon"></i>
+                            <span class="trend-text" id="incomeTrend">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card expense-card">
+                    <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                    <div class="stat-info">
+                        <h3>Jami Xarajat</h3>
+                        <p class="stat-value" id="totalExpense">0 so'm</p>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-down trend-icon"></i>
+                            <span class="trend-text" id="expenseTrend">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card balance-card">
+                    <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-info">
+                        <h3>Qoldiq</h3>
+                        <p class="stat-value" id="balance">0 so'm</p>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up trend-icon"></i>
+                            <span class="trend-text" id="balanceTrend">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card today-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="stat-info">
+                        <h3>Bugungi Xarajat</h3>
+                        <p class="stat-value" id="todayExpense">0 so'm</p>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-down trend-icon"></i>
+                            <span class="trend-text" id="todayTrend">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Alert Banner -->
+            <div id="budgetAlertBanner" class="budget-alert-banner" style="display:none"></div>
+
+            <div class="quick-add-section">
+                <h2>Tezkor Qo'shish</h2>
+                <form id="quickAddForm" class="quick-add-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kategoriya</label>
+                            <select id="category" required>
+                                <option value="">Tanlang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tavsif</label>
+                            <input type="text" id="description" placeholder="Masalan: Non, Benzin" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Summa (so'm)</label>
+                            <input type="number" id="amount" placeholder="0" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Turi</label>
+                            <select id="type" required>
+                                <option value="expense">Xarajat</option>
+                                <option value="income">Daromad</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-plus"></i> Qo'shish
+                    </button>
+                </form>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="recent-transactions">
+                    <div class="section-header">
+                        <h2>So'nggi Tranzaksiyalar</h2>
+                        <a href="#" class="see-all-link" onclick="navigateTo('transactions')">Barchasini ko'rish <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div id="recentList" class="transaction-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Page -->
+        <div id="transactionsPage" class="page-content">
+            <div class="filter-section">
+                <select id="filterPeriod" class="filter-select">
+                    <option value="all">Barcha vaqt</option>
+                    <option value="today">Bugun</option>
+                    <option value="week">Bu hafta</option>
+                    <option value="month">Bu oy</option>
+                </select>
+                <select id="filterCategory" class="filter-select">
+                    <option value="all">Barcha kategoriyalar</option>
+                </select>
+                <select id="filterType" class="filter-select">
+                    <option value="all">Barcha turlar</option>
+                    <option value="income">Daromad</option>
+                    <option value="expense">Xarajat</option>
+                </select>
+                <button class="export-btn" onclick="exportCSV()">
+                    <i class="fas fa-file-csv"></i> CSV Eksport
+                </button>
+            </div>
+            <div id="transactionsSummary" class="transactions-summary"></div>
+            <div id="allTransactionsList" class="transaction-list"></div>
+        </div>
+
+        <!-- Budget Page -->
+        <div id="budgetPage" class="page-content">
+            <div class="budget-header-row">
+                <div class="budget-month-info" id="budgetMonthInfo"></div>
+                <button class="submit-button" onclick="showAddBudgetModal()">
+                    <i class="fas fa-plus"></i> Byudjet Qo'shish
+                </button>
+            </div>
+            <div id="budgetOverallCard" class="budget-overall-card"></div>
+            <div id="budgetList" class="budget-grid"></div>
+        </div>
+
+        <!-- Statistics Page -->
+        <div id="statisticsPage" class="page-content">
+            <!-- Trading-style top bar -->
+            <div class="trading-topbar">
+                <div class="trading-pair-tabs">
+                    <button class="trading-pair-btn active" data-chart="both">
+                        <span class="pair-dot both"></span>Daromad / Xarajat
+                    </button>
+                    <button class="trading-pair-btn" data-chart="income"></button>
+                        <span class="pair-dot income"></span>Daromad
+                    </button>
+                    <button class="trading-pair-btn" data-chart="expense">
+                        <span class="pair-dot expense"></span>Xarajat
+                    </button>
+                </div>
+                <div class="trading-period-tabs">
+                    <button class="trading-period-btn active" data-period="daily">7K</button>
+                    <button class="trading-period-btn" data-period="monthly">6O</button>
+                    <button class="trading-period-btn" data-period="yearly">3Y</button>
+                </div>
+            </div>
+
+            <!-- Trading ticker row -->
+            <div class="trading-ticker-row" id="tradingTickerRow"></div>
+
+            <!-- Income chart panel -->
+            <div class="trading-chart-panel" id="incomeChartPanel">
+                <div class="trading-chart-header">
+                    <div class="trading-chart-label income-label">
+                        <i class="fas fa-arrow-trend-up"></i>
+                        <span>DAROMAD</span>
+                    </div>
+                    <div class="trading-chart-meta" id="incomeChartMeta"></div>
+                </div>
+                <div class="trading-canvas-wrap">
+                    <canvas id="incomeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Expense chart panel -->
+            <div class="trading-chart-panel" id="expenseChartPanel">
+                <div class="trading-chart-header">
+                    <div class="trading-chart-label expense-label">
+                        <i class="fas fa-arrow-trend-down"></i>
+                        <span>XARAJAT</span>
+                    </div>
+                    <div class="trading-chart-meta" id="expenseChartMeta"></div>
+                </div>
+                <div class="trading-canvas-wrap">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Stats summary row -->
+            <div class="trading-summary-row" id="tradingSummaryRow"></div>
+
+            <!-- Category breakdown -->
+            <div class="trading-breakdown-header">
+                <i class="fas fa-chart-pie"></i> Kategoriyalar bo'yicha xarajat
+            </div>
+            <div id="categoryBreakdown" class="category-breakdown"></div>
+        </div>
+
+        <!-- Categories Page -->
+        <div id="categoriesPage" class="page-content">
+            <div id="categoryStats" class="category-stats-grid"></div>
+        </div>
+
+        <!-- Users Page -->
+        <div id="usersPage" class="page-content">
+            <div id="usersPageList" class="users-page-grid"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page-content">
+            <div class="profile-page-container" id="profilePageContainer"></div>
+        </div>
+    </main>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#" class="mob-nav-item active" data-page="overview">
+            <i class="fas fa-home"></i><span>Asosiy</span>
+        </a>
+        <a href="#" class="mob-nav-item" data-page="transactions">
+            <i class="fas fa-exchange-alt"></i><span>Tranzaksiya</span>
+        </a>
+        <a href="#" class="mob-nav-item" data-page="budget">
+            <i class="fas fa-bullseye"></i><span>Byudjet</span>
+        </a>
+        <a href="#" class="mob-nav-item" data-page="statistics">
+            <i class="fas fa-chart-bar"></i><span>Statistika</span>
+        </a>
+        <a href="#" class="mob-nav-item" id="mobileMoreBtn" onclick="toggleMobileMenu(event)">
+            <i class="fas fa-grid-2"></i><span>Ko'proq</span>
+        </a>
+    </nav>
+
+    <!-- Mobile More Menu -->
+    <div class="mobile-more-overlay" id="mobileMoreOverlay" onclick="closeMobileMenu()">
+        <div class="mobile-more-panel" id="mobileMorePanel">
+            <div class="mobile-more-handle"></div>
+            <div class="mobile-more-grid">
+                <a href="#" class="mob-more-item" data-page="categories" onclick="closeMobileMenu()">
+                    <i class="fas fa-tags"></i><span>Kategoriyalar</span>
+                </a>
+                <a href="#" class="mob-more-item" data-page="users" onclick="closeMobileMenu()">
+                    <i class="fas fa-users"></i><span>Foydalanuvchilar</span>
+                </a>
+                <a href="#" class="mob-more-item" data-page="profile" onclick="closeMobileMenu()">
+                    <i class="fas fa-user-circle"></i><span>Profil</span>
+                </a>
+                <a href="#" class="mob-more-item" onclick="openThemePicker(event);closeMobileMenu()">
+                    <i class="fas fa-palette"></i><span>Rang</span>
+                </a>
+                <a href="#" class="mob-more-item mob-more-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i><span>Chiqish</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
